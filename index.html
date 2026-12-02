@@ -125,7 +125,7 @@ async function run(){
  var H=[[9,1,"بداية رمضان"],[10,1,"عيد الفطر"],[12,9,"يوم عرفة"],[12,10,"عيد الأضحى"],[1,1,"رأس السنة الهجرية"]];
  H.forEach(function(x){if(h.m===x[0]&&h.d===x[1]){ev.appendChild(item(x[2],"حسب تقويم أم القرى","warn","الموعد الفعلي يعتمد على الإعلان الرسمي"));found++}});
  MANUAL.forEach(function(m){if(s>=m.from&&s<=(m.to||m.from)){var lv=LEVEL[m.level];var r=item(m.title,lv[0],lv[1],m.where+" . "+m.source);var a=el("a","note","المصدر");a.href=m.url;a.target="_blank";a.rel="noopener";r.lastChild.appendChild(a);ev.appendChild(r);found++}});
- var inRange=s>="2026-11-24"&&s<="2027-01-30";
+ var inRange=s>="2026-11-24"&&s<="2027-05-28";
  ev.appendChild(item("قائمة المباريات والمناسبات","محدّثة يدويًا","na","آخر تحديث "+MANUAL_UPDATED+". "+(inRange?"تغطي جدول دوري روشن الرسمي حتى ٢٨ مايو ٢٠٢٧. مباريات المنتخب وكأس الملك والإجازات المدرسية غير مضافة، والفعاليات الكبرى مضافة جزئيًا (المؤكد رسميًا فقط)، وأوقات المباريات قابلة للتغيير. مباريات الهلال فقط مفصّلة بالتاريخ والوقت.":"هذا التاريخ خارج ما غطيناه بعد.")));
  var EU=PL.m.filter(function(x){return x.d===s});
  if(EU.length){found+=EU.length;var dt=document.createElement("details");dt.className="eu";var sm=document.createElement("summary");sm.textContent="مباريات أوروبية ("+EU.length+")";dt.appendChild(sm);EU.forEach(function(x){dt.appendChild(item(x.h+" × "+x.a+"، "+fh2(x.t),"مزوّد بيانات","na",(LG[x.c||"PL"]||"")+" . بتوقيت الرياض"))});ev.appendChild(dt)}
